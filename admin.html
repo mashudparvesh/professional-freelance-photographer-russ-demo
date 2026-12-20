@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Professional Freelance Photographer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen" style="font-family: Inter, sans-serif;">
+  <div id="admin-login" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-xl p-8 max-w-md w-full space-y-5 border border-slate-200">
+      <h1 class="text-2xl font-bold">Owner Admin Dashboard</h1>
+      <p class="text-sm text-slate-500">Full CMS: Add, edit, or remove packages, photos, reviews, FAQs, and manage leads.<br><span class="font-semibold text-amber-700">Demo Password: demo1234</span></p>
+      <input id="admin-pass" type="password" placeholder="Enter password (demo1234)" class="w-full px-4 py-3 rounded-xl border border-slate-300" />
+      <button id="login-btn" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-xl">Sign In</button>
+      <p id="login-err" class="hidden text-xs text-red-600 font-medium">Incorrect password. Try: demo1234</p>
+      <a href="index.html" class="block text-center text-sm text-slate-500 hover:underline">&larr; Back to Website</a>
+    </div>
+  </div>
+
+  <div id="admin-panel" class="hidden max-w-6xl mx-auto p-4 sm:p-8 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+      <div><h1 class="text-xl font-bold">Website CMS &amp; Lead Manager</h1><p class="text-xs text-slate-500">Add, edit, or remove any item—changes update your live site immediately.</p></div>
+      <div class="flex gap-3">
+        <a href="index.html" class="bg-amber-600 hover:bg-amber-500 text-white text-sm font-semibold px-4 py-2 rounded-xl">View Live Site &rarr;</a>
+        <button id="reset-cfg-btn" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-semibold px-4 py-2 rounded-xl">Reset Defaults</button>
+      </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+      <h2 class="font-bold text-lg border-b pb-2">1. Brand Info, Hero &amp; About Photos</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div><label class="text-xs font-semibold text-slate-600">Business Name</label><input id="ed-name" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div><label class="text-xs font-semibold text-slate-600">Tagline</label><input id="ed-tagline" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div><label class="text-xs font-semibold text-slate-600">Phone</label><input id="ed-phone" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div><label class="text-xs font-semibold text-slate-600">Address</label><input id="ed-address" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div class="sm:col-span-2"><label class="text-xs font-semibold text-slate-600">Hero Headline</label><input id="ed-hero-h" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div class="sm:col-span-2"><label class="text-xs font-semibold text-slate-600">Hero Subtext</label><textarea id="ed-hero-p" rows="2" class="w-full mt-1 px-3 py-2 border rounded-lg"></textarea></div>
+        <div><label class="text-xs font-semibold text-slate-600">Hero Photo URL or Upload</label><input id="ed-hero-img" class="w-full mt-1 px-3 py-2 border rounded-lg text-xs" /><input type="file" accept="image/*" data-upload-target="ed-hero-img" class="mt-1 text-xs" /></div>
+        <div><label class="text-xs font-semibold text-slate-600">About Photo URL or Upload</label><input id="ed-about-img" class="w-full mt-1 px-3 py-2 border rounded-lg text-xs" /><input type="file" accept="image/*" data-upload-target="ed-about-img" class="mt-1 text-xs" /></div>
+        <div class="sm:col-span-2"><label class="text-xs font-semibold text-slate-600">About Headline</label><input id="ed-about-h" class="w-full mt-1 px-3 py-2 border rounded-lg" /></div>
+        <div class="sm:col-span-2"><label class="text-xs font-semibold text-slate-600">About Description</label><textarea id="ed-about-p" rows="2" class="w-full mt-1 px-3 py-2 border rounded-lg"></textarea></div>
+      </div>
+
+      <div class="pt-4 border-t">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-lg">2. Shoot Packages & Commercial Rates (Add / Edit / Remove)</h2>
+          <button id="add-off-btn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg">+ Add Package</button>
+        </div>
+        <div id="ed-offerings-list" class="space-y-3"></div>
+      </div>
+
+      <div class="pt-4 border-t">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-lg">3. Selected Gallery (Add / Edit / Remove)</h2>
+          <button id="add-show-btn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg">+ Add Item</button>
+        </div>
+        <div id="ed-showcase-list" class="grid sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="pt-4 border-t">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-lg">4. FAQs (Add / Edit / Remove)</h2>
+          <button id="add-faq-btn" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg">+ Add FAQ</button>
+        </div>
+        <div id="ed-faq-list" class="space-y-2"></div>
+      </div>
+
+      <div class="pt-2">
+        <button id="save-cfg-btn" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3 rounded-xl">Save All Changes</button>
+        <span id="save-toast" class="hidden ml-3 text-sm text-emerald-600 font-semibold">Saved!</span>
+      </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between"><h2 class="font-bold text-lg">5. Incoming Leads &amp; Inquiries</h2><button id="clear-leads-btn" class="text-xs text-red-600 hover:underline font-semibold">Clear All</button></div>
+      <div class="overflow-x-auto"><table class="w-full text-sm text-left"><thead class="bg-slate-50 text-xs uppercase text-slate-500"><tr><th class="p-3">Date</th><th class="p-3">Type</th><th class="p-3">Name</th><th class="p-3">Contact</th><th class="p-3">Details</th><th class="p-3">Action</th></tr></thead><tbody id="leads-tbody" class="divide-y"></tbody></table></div>
+    </div>
+  </div>
+  <script id="default-config" type="application/json">{"tagline": "Capturing timeless moments across Russia with precision.", "hero_headline": "Professional Freelance Photography for Weddings, Interiors & Events", "hero_subtext": "Elevate your visual storytelling with expert freelance photography tailored to your unique requirements. Based in Russia, delivering stunning high-resolution imagery for personal and commercial projects.", "about_headline": "Why Russia Clients Trust Professional Freelance Photographer", "about_text": "With over a decade of dedicated experience behind the lens, I specialize in capturing authentic emotions, pristine interior architecture, and vibrant corporate events. My commitment to technical excellence and artistic vision ensures every frame tells your story perfectly. Operating throughout Russia, I bring professional lighting, high-end gear, and a keen eye for detail to every assignment.", "stats": [{"value": "12+", "label": "Years in Russia"}, {"value": "480+", "label": "Clients Served"}, {"value": "4.9\u2605", "label": "Client Rating"}], "offerings": [{"title": "Complete Wedding Photography Package", "category": "Wedding", "price": "\u20bd75,000", "description": "Full-day coverage from morning preparations to the evening reception. Includes 500+ professionally edited high-resolution digital images."}, {"title": "Interior & Real Estate Shoot", "category": "Commercial", "price": "\u20bd25,000", "description": "Architectural and interior photography optimized for real estate listings, hotels, and interior designers. Includes advanced HDR processing and color correction."}, {"title": "Corporate Event & Conference Coverage", "category": "Events", "price": "\u20bd15,000 / hour", "description": "Dynamic reportage photography for corporate gatherings, exhibitions, and private parties. Fast turnaround times for press releases and social media."}, {"title": "Custom Commercial Project", "category": "Custom", "price": "Custom / Consultation", "description": "Tailored photography solutions designed for brand campaigns and advertising. Let's discuss your creative vision and logistical needs."}], "showcase": [{"title": "St. Petersburg Winter Wedding", "tag": "Wedding", "subtitle": "Capturing romance against historic snow-covered architecture.", "image": "images/img_2.jpg"}, {"title": "Modern Apartment Interior", "tag": "Real Estate", "subtitle": "Highlighting spatial flow and natural lighting for luxury listings.", "image": "images/img_3.jpg"}, {"title": "Moscow Tech Conference", "tag": "Event", "subtitle": "Documenting high-profile speakers and engaging networking moments.", "image": "images/img_4.jpg"}, {"title": "Portraiture & Brand Session", "tag": "Commercial", "subtitle": "Professional branding portraits for modern entrepreneurs.", "image": "images/img_5.jpg"}], "testimonials": [{"author": "Ekaterina Smirnova", "role": "Bride", "quote": "Our wedding photos turned out absolute magic! He captured every subtle emotion and detail without ever feeling intrusive."}, {"author": "Dmitry Volkov", "role": "Real Estate Developer", "quote": "The interior shots significantly boosted our property inquiries. Truly professional work delivered right on schedule."}, {"author": "Anastasia Ivanova", "role": "Marketing Director", "quote": "An exceptional eye for corporate events. The coverage of our annual summit was vibrant, polished, and professional."}], "faqs": [{"q": "What areas in Russia do you cover for photoshoots?", "a": "I am based in Russia and available for travel nationwide. Travel fees may apply for shoots outside the immediate metropolitan area."}, {"q": "What is the turnaround time for receiving final edited photos?", "a": "Standard delivery time is 2 to 3 weeks for weddings and large events. Real estate and commercial interior galleries are delivered within 48 hours."}, {"q": "How do we secure a booking and what is the payment process?", "a": "A 30% retainer fee and a signed agreement are required to officially secure your date on the calendar. The remaining balance is due upon delivery of the final gallery."}], "translations_alt": {"tagline": "\u0417\u0430\u043f\u0435\u0447\u0430\u0442\u043b\u0435\u0432\u0430\u044f \u0432\u0435\u0447\u043d\u044b\u0435 \u043c\u043e\u043c\u0435\u043d\u0442\u044b \u043f\u043e \u0432\u0441\u0435\u0439 \u0420\u043e\u0441\u0441\u0438\u0438 \u0441 \u0431\u0435\u0437\u0443\u043f\u0440\u0435\u0447\u043d\u043e\u0439 \u0442\u043e\u0447\u043d\u043e\u0441\u0442\u044c\u044e.", "hero_headline": "\u041f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u0430\u044f \u0444\u043e\u0442\u043e\u0441\u044a\u0435\u043c\u043a\u0430 \u0441\u0432\u0430\u0434\u0435\u0431, \u0438\u043d\u0442\u0435\u0440\u044c\u0435\u0440\u043e\u0432 \u0438 \u043c\u0435\u0440\u043e\u043f\u0440\u0438\u044f\u0442\u0438\u0439", "hero_subtext": "\u0423\u043b\u0443\u0447\u0448\u0438\u0442\u0435 \u0441\u0432\u043e\u0435 \u0432\u0438\u0437\u0443\u0430\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u0432\u0435\u0441\u0442\u0432\u043e\u0432\u0430\u043d\u0438\u0435 \u0441 \u043f\u043e\u043c\u043e\u0449\u044c\u044e \u044d\u043a\u0441\u043f\u0435\u0440\u0442\u043d\u043e\u0439 \u043d\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0439 \u0444\u043e\u0442\u043e\u0433\u0440\u0430\u0444\u0438\u0438, \u0430\u0434\u0430\u043f\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u043e\u0439 \u043f\u043e\u0434 \u0432\u0430\u0448\u0438 \u0437\u0430\u0434\u0430\u0447\u0438. \u0411\u0430\u0437\u0438\u0440\u0443\u044f\u0441\u044c \u0432 \u0420\u043e\u0441\u0441\u0438\u0438, \u044f \u0441\u043e\u0437\u0434\u0430\u044e \u043f\u043e\u0442\u0440\u044f\u0441\u0430\u044e\u0449\u0438\u0435 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u044f \u0432\u044b\u0441\u043e\u043a\u043e\u0433\u043e \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u044f \u0434\u043b\u044f \u043b\u044e\u0431\u044b\u0445 \u043f\u0440\u043e\u0435\u043a\u0442\u043e\u0432.", "about_headline": "\u041f\u043e\u0447\u0435\u043c\u0443 \u043a\u043b\u0438\u0435\u043d\u0442\u044b \u0432 \u0420\u043e\u0441\u0441\u0438\u0438 \u0434\u043e\u0432\u0435\u0440\u044f\u044e\u0442 \u043f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u043e\u043c\u0443 \u0444\u043e\u0442\u043e\u0433\u0440\u0430\u0444\u0443", "about_text": "\u0418\u043c\u0435\u044f \u0431\u043e\u043b\u0435\u0435 \u0447\u0435\u043c \u0434\u0435\u0441\u044f\u0442\u0438\u043b\u0435\u0442\u043d\u0438\u0439 \u043e\u043f\u044b\u0442 \u0440\u0430\u0431\u043e\u0442\u044b \u0437\u0430 \u043e\u0431\u044a\u0435\u043a\u0442\u0438\u0432\u043e\u043c, \u044f \u0441\u043f\u0435\u0446\u0438\u0430\u043b\u0438\u0437\u0438\u0440\u0443\u044e\u0441\u044c \u043d\u0430 \u043f\u0435\u0440\u0435\u0434\u0430\u0447\u0435 \u0438\u0441\u043a\u0440\u0435\u043d\u043d\u0438\u0445 \u044d\u043c\u043e\u0446\u0438\u0439, \u0441\u044a\u0435\u043c\u043a\u0435 \u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u044b \u0438 \u0434\u0438\u043d\u0430\u043c\u0438\u0447\u043d\u044b\u0445 \u043a\u043e\u0440\u043f\u043e\u0440\u0430\u0442\u0438\u0432\u043d\u044b\u0445 \u0441\u043e\u0431\u044b\u0442\u0438\u044f\u0445. \u041c\u043e\u044f \u043f\u0440\u0438\u0432\u0435\u0440\u0436\u0435\u043d\u043d\u043e\u0441\u0442\u044c \u0442\u0435\u0445\u043d\u0438\u0447\u0435\u0441\u043a\u043e\u043c\u0443 \u0441\u043e\u0432\u0435\u0440\u0448\u0435\u043d\u0441\u0442\u0432\u0443 \u0433\u0430\u0440\u0430\u043d\u0442\u0438\u0440\u0443\u0435\u0442, \u0447\u0442\u043e \u043a\u0430\u0436\u0434\u044b\u0439 \u043a\u0430\u0434\u0440 \u0438\u0434\u0435\u0430\u043b\u044c\u043d\u043e \u0440\u0430\u0441\u0441\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u0432\u0430\u0448\u0443 \u0438\u0441\u0442\u043e\u0440\u0438\u044e. \u0420\u0430\u0431\u043e\u0442\u0430\u044f \u043f\u043e \u0432\u0441\u0435\u0439 \u0420\u043e\u0441\u0441\u0438\u0438, \u044f \u043f\u0440\u0438\u0432\u043e\u0436\u0443 \u043d\u0430 \u0441\u044a\u0435\u043c\u043a\u0443 \u043f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u043e\u0435 \u043e\u0441\u0432\u0435\u0449\u0435\u043d\u0438\u0435 \u0438 \u0432\u043d\u0438\u043c\u0430\u043d\u0438\u0435 \u043a \u0434\u0435\u0442\u0430\u043b\u044f\u043c.", "offerings_title": "\u041f\u0430\u043a\u0435\u0442\u044b \u0443\u0441\u043b\u0443\u0433 \u0438 \u043a\u043e\u043c\u043c\u0435\u0440\u0447\u0435\u0441\u043a\u0438\u0435 \u0442\u0430\u0440\u0438\u0444\u044b", "showcase_title": "\u0418\u0437\u0431\u0440\u0430\u043d\u043d\u0430\u044f \u0433\u0430\u043b\u0435\u0440\u0435\u044f", "cta_book": "\u0417\u0430\u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u043a\u043e\u043d\u0441\u0443\u043b\u044c\u0442\u0430\u0446\u0438\u044e", "nav_services": "\u0423\u0441\u043b\u0443\u0433\u0438", "nav_tool": "\u0418\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442", "nav_work": "\u041f\u043e\u0440\u0442\u0444\u043e\u043b\u0438\u043e", "nav_reviews": "\u041e\u0442\u0437\u044b\u0432\u044b", "nav_contact": "\u041a\u043e\u043d\u0442\u0430\u043a\u0442\u044b"}, "business_name": "Professional Freelance Photographer", "category": "Photographer", "city": "Russia", "country": "Russia", "phone": "+7-912-333-2-111", "email": "mk.profoto@gmail.com", "address": "Russia", "currency": "RUB", "currency_symbol": "\u20bd", "hero_image": "images/img_0.jpg", "about_image": "images/img_1.jpg", "promo_video": "", "offerings_title": "Shoot Packages & Commercial Rates", "showcase_title": "Selected Gallery", "lang_alt": {"enabled": true, "code": "RU", "name": "\u0420\u0443\u0441\u0441\u043a\u0438\u0439", "rtl": false}}</script>
+  <script src="app.js"></script>
+</body>
+</html>

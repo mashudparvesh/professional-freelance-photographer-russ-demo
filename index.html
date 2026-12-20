@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Freelance Photographer — Russia</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#f8faf9',
+                        forest: '#064e3b',
+                        mint: '#10b981',
+                        darkfg: '#1E293B',
+                        mutedborder: '#E2E8F0',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Space Grotesk', 'sans-serif'],
+                    },
+                    transitionTimingFunction: {
+                        'swiss': 'cubic-bezier(0.22, 1, 0.36, 1)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- GSAP & Lenis -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+    <style>
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+            background-color: #f8faf9;
+            color: #1E293B;
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .gsap-reveal {
+            will-change: transform, opacity;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8faf9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #064e3b;
+        }
+    </style>
+</head>
+<body class="bg-alabaster text-darkfg antialiased selection:bg-forest selection:text-white pb-24">
+
+    <!-- JSON Config & Translations Data -->
+    <script id="default-config" type="application/json">{"tagline": "Capturing timeless moments across Russia with precision.", "hero_headline": "Professional Freelance Photography for Weddings, Interiors & Events", "hero_subtext": "Elevate your visual storytelling with expert freelance photography tailored to your unique requirements. Based in Russia, delivering stunning high-resolution imagery for personal and commercial projects.", "about_headline": "Why Russia Clients Trust Professional Freelance Photographer", "about_text": "With over a decade of dedicated experience behind the lens, I specialize in capturing authentic emotions, pristine interior architecture, and vibrant corporate events. My commitment to technical excellence and artistic vision ensures every frame tells your story perfectly. Operating throughout Russia, I bring professional lighting, high-end gear, and a keen eye for detail to every assignment.", "stats": [{"value": "12+", "label": "Years in Russia"}, {"value": "480+", "label": "Clients Served"}, {"value": "4.9\u2605", "label": "Client Rating"}], "offerings": [{"title": "Complete Wedding Photography Package", "category": "Wedding", "price": "\u20bd75,000", "description": "Full-day coverage from morning preparations to the evening reception. Includes 500+ professionally edited high-resolution digital images."}, {"title": "Interior & Real Estate Shoot", "category": "Commercial", "price": "\u20bd25,000", "description": "Architectural and interior photography optimized for real estate listings, hotels, and interior designers. Includes advanced HDR processing and color correction."}, {"title": "Corporate Event & Conference Coverage", "category": "Events", "price": "\u20bd15,000 / hour", "description": "Dynamic reportage photography for corporate gatherings, exhibitions, and private parties. Fast turnaround times for press releases and social media."}, {"title": "Custom Commercial Project", "category": "Custom", "price": "Custom / Consultation", "description": "Tailored photography solutions designed for brand campaigns and advertising. Let's discuss your creative vision and logistical needs."}], "showcase": [{"title": "St. Petersburg Winter Wedding", "tag": "Wedding", "subtitle": "Capturing romance against historic snow-covered architecture.", "image": "images/img_2.jpg"}, {"title": "Modern Apartment Interior", "tag": "Real Estate", "subtitle": "Highlighting spatial flow and natural lighting for luxury listings.", "image": "images/img_3.jpg"}, {"title": "Moscow Tech Conference", "tag": "Event", "subtitle": "Documenting high-profile speakers and engaging networking moments.", "image": "images/img_4.jpg"}, {"title": "Portraiture & Brand Session", "tag": "Commercial", "subtitle": "Professional branding portraits for modern entrepreneurs.", "image": "images/img_5.jpg"}], "testimonials": [{"author": "Ekaterina Smirnova", "role": "Bride", "quote": "Our wedding photos turned out absolute magic! He captured every subtle emotion and detail without ever feeling intrusive."}, {"author": "Dmitry Volkov", "role": "Real Estate Developer", "quote": "The interior shots significantly boosted our property inquiries. Truly professional work delivered right on schedule."}, {"author": "Anastasia Ivanova", "role": "Marketing Director", "quote": "An exceptional eye for corporate events. The coverage of our annual summit was vibrant, polished, and professional."}], "faqs": [{"q": "What areas in Russia do you cover for photoshoots?", "a": "I am based in Russia and available for travel nationwide. Travel fees may apply for shoots outside the immediate metropolitan area."}, {"q": "What is the turnaround time for receiving final edited photos?", "a": "Standard delivery time is 2 to 3 weeks for weddings and large events. Real estate and commercial interior galleries are delivered within 48 hours."}, {"q": "How do we secure a booking and what is the payment process?", "a": "A 30% retainer fee and a signed agreement are required to officially secure your date on the calendar. The remaining balance is due upon delivery of the final gallery."}], "translations_alt": {"tagline": "\u0417\u0430\u043f\u0435\u0447\u0430\u0442\u043b\u0435\u0432\u0430\u044f \u0432\u0435\u0447\u043d\u044b\u0435 \u043c\u043e\u043c\u0435\u043d\u0442\u044b \u043f\u043e \u0432\u0441\u0435\u0439 \u0420\u043e\u0441\u0441\u0438\u0438 \u0441 \u0431\u0435\u0437\u0443\u043f\u0440\u0435\u0447\u043d\u043e\u0439 \u0442\u043e\u0447\u043d\u043e\u0441\u0442\u044c\u044e.", "hero_headline": "\u041f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u0430\u044f \u0444\u043e\u0442\u043e\u0441\u044a\u0435\u043c\u043a\u0430 \u0441\u0432\u0430\u0434\u0435\u0431, \u0438\u043d\u0442\u0435\u0440\u044c\u0435\u0440\u043e\u0432 \u0438 \u043c\u0435\u0440\u043e\u043f\u0440\u0438\u044f\u0442\u0438\u0439", "hero_subtext": "\u0423\u043b\u0443\u0447\u0448\u0438\u0442\u0435 \u0441\u0432\u043e\u0435 \u0432\u0438\u0437\u0443\u0430\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u0432\u0435\u0441\u0442\u0432\u043e\u0432\u0430\u043d\u0438\u0435 \u0441 \u043f\u043e\u043c\u043e\u0449\u044c\u044e \u044d\u043a\u0441\u043f\u0435\u0440\u0442\u043d\u043e\u0439 \u043d\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043c\u043e\u0439 \u0444\u043e\u0442\u043e\u0433\u0440\u0430\u0444\u0438\u0438, \u0430\u0434\u0430\u043f\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u043e\u0439 \u043f\u043e\u0434 \u0432\u0430\u0448\u0438 \u0437\u0430\u0434\u0430\u0447\u0438. \u0411\u0430\u0437\u0438\u0440\u0443\u044f\u0441\u044c \u0432 \u0420\u043e\u0441\u0441\u0438\u0438, \u044f \u0441\u043e\u0437\u0434\u0430\u044e \u043f\u043e\u0442\u0440\u044f\u0441\u0430\u044e\u0449\u0438\u0435 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u044f \u0432\u044b\u0441\u043e\u043a\u043e\u0433\u043e \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043d\u0438\u044f \u0434\u043b\u044f \u043b\u044e\u0431\u044b\u0445 \u043f\u0440\u043e\u0435\u043a\u0442\u043e\u0432.", "about_headline": "\u041f\u043e\u0447\u0435\u043c\u0443 \u043a\u043b\u0438\u0435\u043d\u0442\u044b \u0432 \u0420\u043e\u0441\u0441\u0438\u0438 \u0434\u043e\u0432\u0435\u0440\u044f\u044e\u0442 \u043f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u043e\u043c\u0443 \u0444\u043e\u0442\u043e\u0433\u0440\u0430\u0444\u0443", "about_text": "\u0418\u043c\u0435\u044f \u0431\u043e\u043b\u0435\u0435 \u0447\u0435\u043c \u0434\u0435\u0441\u044f\u0442\u0438\u043b\u0435\u0442\u043d\u0438\u0439 \u043e\u043f\u044b\u0442 \u0440\u0430\u0431\u043e\u0442\u044b \u0437\u0430 \u043e\u0431\u044a\u0435\u043a\u0442\u0438\u0432\u043e\u043c, \u044f \u0441\u043f\u0435\u0446\u0438\u0430\u043b\u0438\u0437\u0438\u0440\u0443\u044e\u0441\u044c \u043d\u0430 \u043f\u0435\u0440\u0435\u0434\u0430\u0447\u0435 \u0438\u0441\u043a\u0440\u0435\u043d\u043d\u0438\u0445 \u044d\u043c\u043e\u0446\u0438\u0439, \u0441\u044a\u0435\u043c\u043a\u0435 \u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u044b \u0438 \u0434\u0438\u043d\u0430\u043c\u0438\u0447\u043d\u044b\u0445 \u043a\u043e\u0440\u043f\u043e\u0440\u0430\u0442\u0438\u0432\u043d\u044b\u0445 \u0441\u043e\u0431\u044b\u0442\u0438\u044f\u0445. \u041c\u043e\u044f \u043f\u0440\u0438\u0432\u0435\u0440\u0436\u0435\u043d\u043d\u043e\u0441\u0442\u044c \u0442\u0435\u0445\u043d\u0438\u0447\u0435\u0441\u043a\u043e\u043c\u0443 \u0441\u043e\u0432\u0435\u0440\u0448\u0435\u043d\u0441\u0442\u0432\u0443 \u0433\u0430\u0440\u0430\u043d\u0442\u0438\u0440\u0443\u0435\u0442, \u0447\u0442\u043e \u043a\u0430\u0436\u0434\u044b\u0439 \u043a\u0430\u0434\u0440 \u0438\u0434\u0435\u0430\u043b\u044c\u043d\u043e \u0440\u0430\u0441\u0441\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u0432\u0430\u0448\u0443 \u0438\u0441\u0442\u043e\u0440\u0438\u044e. \u0420\u0430\u0431\u043e\u0442\u0430\u044f \u043f\u043e \u0432\u0441\u0435\u0439 \u0420\u043e\u0441\u0441\u0438\u0438, \u044f \u043f\u0440\u0438\u0432\u043e\u0436\u0443 \u043d\u0430 \u0441\u044a\u0435\u043c\u043a\u0443 \u043f\u0440\u043e\u0444\u0435\u0441\u0441\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u043e\u0435 \u043e\u0441\u0432\u0435\u0449\u0435\u043d\u0438\u0435 \u0438 \u0432\u043d\u0438\u043c\u0430\u043d\u0438\u0435 \u043a \u0434\u0435\u0442\u0430\u043b\u044f\u043c.", "offerings_title": "\u041f\u0430\u043a\u0435\u0442\u044b \u0443\u0441\u043b\u0443\u0433 \u0438 \u043a\u043e\u043c\u043c\u0435\u0440\u0447\u0435\u0441\u043a\u0438\u0435 \u0442\u0430\u0440\u0438\u0444\u044b", "showcase_title": "\u0418\u0437\u0431\u0440\u0430\u043d\u043d\u0430\u044f \u0433\u0430\u043b\u0435\u0440\u0435\u044f", "cta_book": "\u0417\u0430\u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u043a\u043e\u043d\u0441\u0443\u043b\u044c\u0442\u0430\u0446\u0438\u044e", "nav_services": "\u0423\u0441\u043b\u0443\u0433\u0438", "nav_tool": "\u0418\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442", "nav_work": "\u041f\u043e\u0440\u0442\u0444\u043e\u043b\u0438\u043e", "nav_reviews": "\u041e\u0442\u0437\u044b\u0432\u044b", "nav_contact": "\u041a\u043e\u043d\u0442\u0430\u043a\u0442\u044b"}, "business_name": "Professional Freelance Photographer", "category": "Photographer", "city": "Russia", "country": "Russia", "phone": "+7-912-333-2-111", "email": "mk.profoto@gmail.com", "address": "Russia", "currency": "RUB", "currency_symbol": "\u20bd", "hero_image": "images/img_0.jpg", "about_image": "images/img_1.jpg", "promo_video": "", "offerings_title": "Shoot Packages & Commercial Rates", "showcase_title": "Selected Gallery", "lang_alt": {"enabled": true, "code": "RU", "name": "\u0420\u0443\u0441\u0441\u043a\u0438\u0439", "rtl": false}}</script>
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 bg-alabaster/90 backdrop-blur-md border-b border-mutedborder transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Brand Mark -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-forest text-white flex items-center justify-center font-heading font-bold text-lg rounded-sm transition-transform duration-300 group-hover:scale-105">
+                    MK
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-heading font-bold text-lg tracking-tight text-darkfg leading-none" data-field="business_name">Professional Freelance Photographer</span>
+                    <span class="text-xs text-forest font-medium tracking-widest uppercase mt-1">Russia</span>
+                </div>
+            </a>
+
+            <!-- Desktop & Tablet Navigation (Strict 4-5 short 1-word links, no wrap) -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#services" class="text-sm font-medium whitespace-nowrap text-darkfg hover:text-forest transition-colors" data-i18n="nav_services">Services</a>
+                <a href="#tool" class="text-sm font-medium whitespace-nowrap text-darkfg hover:text-forest transition-colors" data-i18n="nav_tool">Tool</a>
+                <a href="#work" class="text-sm font-medium whitespace-nowrap text-darkfg hover:text-forest transition-colors" data-i18n="nav_work">Work</a>
+                <a href="#reviews" class="text-sm font-medium whitespace-nowrap text-darkfg hover:text-forest transition-colors" data-i18n="nav_reviews">Reviews</a>
+                <a href="#booking" class="text-sm font-medium whitespace-nowrap text-darkfg hover:text-forest transition-colors" data-i18n="nav_contact">Contact</a>
+            </nav>
+
+            <!-- Right Actions: Lang Toggle & Drawer Button -->
+            <div class="flex items-center gap-4">
+                <button id="lang-toggle" class="px-3 py-1.5 border border-mutedborder text-xs font-semibold uppercase tracking-wider rounded-sm hover:border-forest transition-colors">
+                    EN / RU
+                </button>
+                <button id="menu-btn" class="w-11 h-11 border border-mutedborder flex flex-col items-center justify-center gap-1.5 rounded-sm hover:border-forest transition-colors focus:outline-none group">
+                    <span class="w-5 h-0.5 bg-darkfg transition-transform group-hover:bg-forest"></span>
+                    <span class="w-5 h-0.5 bg-darkfg transition-transform group-hover:bg-forest"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Slide-out Fullscreen Drawer Menu -->
+    <div id="drawer" class="fixed inset-0 z-50 bg-forest text-white transform translate-x-full transition-transform duration-500 ease-swiss flex flex-col justify-between p-10">
+        <div class="flex justify-between items-center">
+            <span class="font-heading text-xl font-bold tracking-tight">Navigation</span>
+            <button id="drawer-close" class="w-12 h-12 border border-white/20 flex items-center justify-center rounded-sm hover:bg-white/10 transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+        <div class="flex flex-col gap-6 my-auto">
+            <a href="#services" class="drawer-link font-heading text-4xl lg:text-5xl font-bold hover:text-mint transition-colors">Services &amp; Pricing</a>
+            <a href="#tool" class="drawer-link font-heading text-4xl lg:text-5xl font-bold hover:text-mint transition-colors">Golden Hour Planner</a>
+            <a href="#work" class="drawer-link font-heading text-4xl lg:text-5xl font-bold hover:text-mint transition-colors">Selected Gallery</a>
+            <a href="#reviews" class="drawer-link font-heading text-4xl lg:text-5xl font-bold hover:text-mint transition-colors">Client Reviews</a>
+            <a href="#booking" class="drawer-link font-heading text-4xl lg:text-5xl font-bold hover:text-mint transition-colors">Direct Booking</a>
+        </div>
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center pt-8 border-t border-white/10 text-sm text-white/70 gap-4">
+            <span data-field="email">mk.profoto@gmail.com</span>
+            <span data-field="phone">+7-912-333-2-111</span>
+            <a href="admin.html" class="text-mint hover:underline font-semibold">Owner Admin Panel</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT SECTIONS -->
+    <main>
+
+        <!-- 1. HERO SECTION -->
+        <section class="relative pt-12 pb-24 px-6 max-w-7xl mx-auto">
+            <div class="border border-mutedborder p-8 lg:p-16 bg-white shadow-sm rounded-sm gsap-reveal">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Content -->
+                    <div class="lg:col-span-7 flex flex-col items-start">
+                        <!-- Horizontal Eyebrow Badge -->
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-forest/10 border border-forest/20 text-forest text-xs font-semibold uppercase tracking-wider rounded-sm mb-6">
+                            <span class="w-2 h-2 rounded-full bg-mint"></span>
+                            <span data-field="tagline">Capturing timeless moments across Russia with precision.</span>
+                        </div>
+                        
+                        <!-- Headline -->
+                        <h1 class="font-heading text-4xl lg:text-6xl font-bold text-darkfg tracking-tight leading-[1.1] mb-6" data-field="hero_headline">
+                            Professional Freelance Photography for Weddings, Interiors &amp; Events
+                        </h1>
+                        
+                        <!-- Subtext -->
+                        <p class="text-lg text-darkfg/70 font-normal leading-relaxed mb-10 max-w-2xl" data-field="hero_subtext">
+                            Elevate your visual storytelling with expert freelance photography tailored to your unique requirements. Based in Russia, delivering stunning high-resolution imagery for personal and commercial projects.
+                        </p>
+                        
+                        <!-- CTA Group -->
+                        <div class="flex flex-wrap items-center gap-4">
+                            <a href="#booking" class="px-8 py-4 bg-forest text-white font-heading font-medium text-sm tracking-wide rounded-sm hover:bg-forest/90 transition-colors shadow-sm" data-i18n="cta_book">
+                                Book Consultation
+                            </a>
+                            <a href="#tool" class="px-8 py-4 border border-mutedborder text-darkfg font-heading font-medium text-sm tracking-wide rounded-sm hover:border-forest transition-colors">
+                                Calculate Estimate &rarr;
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Photo & Scroll Indicator -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="aspect-[4/5] overflow-hidden rounded-sm border border-mutedborder data-parallax relative">
+                            <img id="hero-img" src="images/img_0.jpg" alt="Professional Photographer Russia" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-darkfg/30 to-transparent pointer-events-none"></div>
+                        </div>
+                        <!-- Scroll Indicator -->
+                        <div class="absolute -bottom-6 right-6 bg-alabaster border border-mutedborder px-4 py-3 flex items-center gap-3 text-xs font-heading font-semibold uppercase tracking-wider shadow-sm">
+                            <span>Scroll to explore</span>
+                            <i class="fa-solid fa-arrow-down text-forest animate-bounce"></i>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 2. CUSTOM WOW WIDGET -->
+        <section id="tool" class="py-24 px-6 max-w-7xl mx-auto">
+            <div class="border border-mutedborder p-8 lg:p-16 bg-white shadow-sm rounded-sm gsap-reveal">
+                
+                <!-- Section Header -->
+                <div class="max-w-2xl mb-12">
+                    <span class="text-xs font-heading font-semibold uppercase tracking-widest text-forest block mb-2">Bespoke Interactive Planner</span>
+                    <h2 class="font-heading text-3xl lg:text-4xl font-bold tracking-tight text-darkfg mb-4">
+                        Moscow Studio &amp; Location Golden Hour &amp; Golden Budget Calculator
+                    </h2>
+                    <p class="text-darkfg/70 text-base">
+                        Configure your shoot parameters below to calculate optimal solar shooting hours, local permit fees in ₽, and instant itemized budget estimates.
+                    </p>
+                </div>
+
+                <!-- Widget Interface -->
+                <div class="grid lg:grid-cols-12 gap-12">
+                    
+                    <!-- Controls Form -->
+                    <div class="lg:col-span-7 space-y-8">
+                        
+                        <!-- Shoot Type -->
+                        <div>
+                            <label class="block font-heading text-sm font-semibold uppercase tracking-wider text-darkfg mb-3">1. Select Shoot Type</label>
+                            <div class="grid grid-cols-3 gap-3" id="calc-shoot-type">
+                                <button type="button" data-type="portrait" data-base="15000" class="calc-btn px-4 py-3 border border-forest bg-forest text-white text-xs font-semibold uppercase tracking-wider rounded-sm text-center transition-all">Portrait</button>
+                                <button type="button" data-type="commercial" data-base="35000" class="calc-btn px-4 py-3 border border-mutedborder text-darkfg text-xs font-semibold uppercase tracking-wider rounded-sm text-center transition-all hover:border-forest">Commercial</button>
+                                <button type="button" data-type="wedding" data-base="75000" class="calc-btn px-4 py-3 border border-mutedborder text-darkfg text-xs font-semibold uppercase tracking-wider rounded-sm text-center transition-all hover:border-forest">Wedding</button>
+                            </div>
+                        </div>
+
+                        <!-- Moscow District & Location -->
+                        <div>
+                            <label class="block font-heading text-sm font-semibold uppercase tracking-wider text-darkfg mb-3">2. Moscow District / Location</label>
+                            <select id="calc-district" class="w-full px-4 py-3 border border-mutedborder bg-alabaster text-darkfg text-sm font-medium rounded-sm focus:outline-none focus:border-forest">
+                                <option value="khamovniki" data-permit="5000">Khamovniki Luxury Quarter (+₽5,000 permit)</option>
+                                <option value="red-october" data-permit="7500">Red October Loft District (+₽7,500 permit)</option>
+                                <option value="vdnkh" data-permit="3000">VDNKh Pavilion Grounds (+₽3,000 permit)</option>
+                                <option value="studio-zavod" data-permit="0">Studio Zavod (No permit fee)</option>
+                            </select>
+                        </div>
+
+                        <!-- Season & Lighting -->
+                        <div>
+                            <label class="block font-heading text-sm font-semibold uppercase tracking-wider text-darkfg mb-3">3. Season &amp; Lighting Requirement</label>
+                            <div class="grid grid-cols-2 gap-3" id="calc-season">
+                                <button type="button" data-season="golden" data-mult="1.1" class="season-btn px-4 py-3 border border-forest bg-forest text-white text-xs font-semibold uppercase tracking-wider rounded-sm text-center transition-all">Golden Hour (Natural)</button>
+                                <button type="button" data-season="studio" data-mult="1.3" class="season-btn px-4 py-3 border border-mutedborder text-darkfg text-xs font-semibold uppercase tracking-wider rounded-sm text-center transition-all hover:border-forest">Full Studio Strobe Rig</button>
+                            </div>
+                        </div>
+
+                        <!-- Deliverables Slider -->
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <label class="font-heading text-sm font-semibold uppercase tracking-wider text-darkfg">4. Retouched Deliverables</label>
+                                <span id="calc-deliverables-val" class="text-sm font-bold text-forest">25 high-res frames</span>
+                            </div>
+                            <input id="calc-slider" type="range" min="10" max="100" step="5" value="25" class="w-full accent-forest cursor-pointer">
+                        </div>
+
+                    </div>
+
+                    <!-- Live Output Breakdown Card -->
+                    <div class="lg:col-span-5 bg-alabaster border border-mutedborder p-8 flex flex-col justify-between rounded-sm">
+                        <div>
+                            <span class="text-xs font-heading font-semibold uppercase tracking-widest text-forest block mb-1">Live Estimate Summary</span>
+                            <h3 class="font-heading text-2xl font-bold text-darkfg mb-6">Budget Breakdown</h3>
+                            
+                            <ul class="space-y-4 mb-8 text-sm">
+                                <li class="flex justify-between pb-3 border-b border-mutedborder">
+                                    <span class="text-darkfg/70">Base Package Fee:</span>
+                                    <span id="out-base" class="font-semibold text-darkfg">₽15,000</span>
+                                </li>
+                                <li class="flex justify-between pb-3 border-b border-mutedborder">
+                                    <span class="text-darkfg/70">Location / Permit Fee:</span>
+                                    <span id="out-permit" class="font-semibold text-darkfg">₽5,000</span>
+                                </li>
+                                <li class="flex justify-between pb-3 border-b border-mutedborder">
+                                    <span class="text-darkfg/70">Lighting &amp; Grading Tier:</span>
+                                    <span id="out-lighting" class="font-semibold text-darkfg">Included</span>
+                                </li>
+                                <li class="flex justify-between pb-3 border-b border-mutedborder">
+                                    <span class="text-darkfg/70">Extra Retouched Frames:</span>
+                                    <span id="out-frames" class="font-semibold text-darkfg">₽0</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <div class="bg-white border border-mutedborder p-4 mb-6 rounded-sm">
+                                <span class="text-xs font-heading uppercase text-darkfg/60 block mb-1">Optimal Solar Shooting Window</span>
+                                <span id="out-solar" class="font-heading text-lg font-bold text-forest">18:15 – 19:45 (Golden Hour)</span>
+                            </div>
+
+                            <div class="flex items-baseline justify-between mb-6">
+                                <span class="text-xs font-heading uppercase font-semibold text-darkfg/70">Total Estimated Investment</span>
+                                <span id="out-total" class="font-heading text-3xl font-bold text-forest">₽20,000</span>
+                            </div>
+
+                            <button id="calc-book-btn" type="button" class="w-full py-4 bg-forest text-white font-heading font-medium text-sm tracking-wide rounded-sm hover:bg-forest/90 transition-colors shadow-sm text-center">
+                                Apply Estimate to Booking &rarr;
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 3. SHOOT PACKAGES & COMMERCIAL RATES -->
+        <section id="services" class="py-24 px-6 max-w-7xl mx-auto">
+            <div class="border border-mutedborder p-8 lg:p-16 bg-white shadow-sm rounded-sm gsap-reveal">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                    <div>
+                        <span class="text-xs font-heading font-semibold uppercase tracking-widest text-forest block mb-2">Transparent Pricing</span>
+                        <h2 class="font-heading text-3xl lg:text-4xl font-bold tracking-tight text-darkfg" data-field="offerings_title">
+                            Shoot Packages &amp; Commercial Rates
+                        </h2>
+                    </div>
+                    <!-- Offering Filters -->
+                    <div id="offering-filters" class="flex flex-wrap gap-2 mt-6 md:mt-0">
+                        <button class="px-4 py-2 border border-forest bg-forest text-white text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors filter-btn" data-filter="all">All Packages</button>
+                        <button class="px-4 py-2 border border-mutedborder text-darkfg text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors hover:border-forest filter-btn" data-filter="Wedding">Wedding</button>
+                        <button class="px-4 py-2 border border-mutedborder text-darkfg text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors hover:border-forest filter-btn" data-filter="Commercial">Commercial</button>
+                        <button class="px-4 py-2 border border-mutedborder text-darkfg text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors hover:border-forest filter-btn" data-filter="Events">Events</button>
+                        <button class="px-4 py-2 border border-mutedborder text-darkfg text-xs font-semibold uppercase tracking-wider rounded-sm transition-colors hover:border-forest filter-btn" data-filter="Custom">Custom</button>
+                    </div>
+                </div>
+
+                <!-- Offerings Grid -->
+                <div id="offerings-grid" class="grid md:grid-cols-2 gap-8">
+                    <!-- Dynamic Rendered via app.js -->
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 4. SELECTED GALLERY / PORTFOLIO -->
+        <section id="work" class="py-24 px-6 max-w-7xl mx-auto">
+            <div class="border border-mutedborder p-8 lg:p-16 bg-white shadow-sm rounded-sm gsap-reveal">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                    <div>
+                        <span class="text-xs font-heading font-semibold uppercase tracking-widest text-forest block mb-2">Portfolio</span>
+                        <h2 class="font-heading text-3xl lg:text-4xl font-bold tracking-tight text-darkfg" data-field="showcase_title">
+                            Selected Gallery
+                        </h2>
+                    </div>
+                    <p class="text-darkfg/70 text-sm max-w-sm mt-4 md:mt-0">
+                        A curated selection of high-end commercial, architectural, event, and portrait photography delivered across Russia.
+                    </p>
+                </div>
+
+                <!-- Showcase Grid -->
+                <div id="showcase-grid" class="grid md:grid-cols-2 gap-8">
+                    <!-- Dynamic Rendered via app.js -->
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 5. ABOUT & STATS -->
+        <section class="py-24 px-6 max-w-7xl mx-auto">
+            <div class="border border-mutedborder p-8 lg:p-16 bg-white shadow-sm rounded-sm gsap-reveal">
+                <div class="grid lg:grid-cols-12 gap-12 items-center mb-16">
+                    <div class="lg:col-span-5">
+                        <div class="aspect-[4/5] overflow-hidden rounded-sm border border-mutedborder">
+                            <img src="images/img_1.jpg" alt="About Photographer" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 flex flex-col items-start">
+                        <span class="text-xs font-heading font-semibold uppercase tracking-widest text-forest block mb-2">About The Artist</span>
+                        <h2 class="font-heading text-3xl lg:text-4xl font-bold text-darkfg tracking-tight mb-6" data-field="about_headline">
+                            Why Russia Clients Trust Professional Freelance Photographer
+                        </h2>
+                        <p class="text-base text-darkfg/70 font-normal leading-relaxed mb-8" data-field="about_text">
+                            With over a decade of dedicated experience behind the lens, I specialize in capturing authentic emotions, pristine interior architecture, and vibrant corporate events. My commitment to technical excellence and artistic vision ensures every frame tells your story perfectly. Operating throughout Russia, I bring professional lighting, high-end gear, and a keen eye for detail to every assignment.
+                        </p>
+                        <!-- Stats Grid -->
+                        <div id="stats-grid" class="grid grid-cols-3 gap-6 w-full pt-8 border-t border-mutedborder">
+                            <!-- Dynamic stats -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 6. CLIENT TESTIMONIALS -->
+        <section id="reviews" class="py-24 px-6 max-w-7xl mx-auto">
+            <div class="border border-mutedborder p-8 lg:p-16 bg-white shadow-sm rounded-sm gsap-reveal">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-xs font-heading font-semibold uppercase tracking-widest text-forest block mb-2">Testimonials</span>
+                    <h2 class="font-heading text-3xl lg:text-4xl font-bold tracking-tight text-darkfg">
+                        Trusted by Leading Brands &amp; Private Clients
+                    </h2>
+                </div>
+                <div id="testimonials-grid" class="grid md:grid-cols-3 gap-8">
+                    <!-- Dynamic Testimonials -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 7. FAQ ACCORDION -->
+        <section class="py-24 px-6 max-w-7xl mx-auto">
+            <div class="border border-mutedborder p-8 lg:p-16 bg-white shadow-sm rounded-sm gsap-reveal">
+                <div class="max-w-3xl mx-auto">
+                    <div class="text-center mb-16">
+                        <span class="text-xs font-heading font-semibold uppercase tracking-widest text-forest block mb-2">Common Questions</span>
+                        <h2 class="font-heading text-3xl lg:text-4xl font-bold tracking-tight text-darkfg">
+                            Frequently Asked Questions
+                        </h2>
+                    </div>
+                    <div id="faq-accordion" class="space-y-4">
+                        <!-- Dynamic FAQs -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 8. BOOKING / CONTACT SECTION -->
+        <section id="booking" class="py-24 px-6 max-w-7xl mx-auto">
+            <div class="border border-mutedborder p-8 lg:p-16 bg-white shadow-sm rounded-sm gsap-reveal">
+                <div class="grid lg:grid-cols-12 gap-12 items-start">
+                    
+                    <div class="lg:col-span-5">
+                        <span class="text-xs font-heading font-semibold uppercase tracking-widest text-forest block mb-2">Get In Touch</span>
+                        <h2 class="font-heading text-3xl lg:text-4xl font-bold text-darkfg tracking-tight mb-6">
+                            Let's Discuss Your Next Shoot
+                        </h2>
+                        <p class="text-base text-darkfg/70 mb-8 leading-relaxed">
+                            Fill out the booking inquiry form with your project details, preferred dates, and location in Russia. I will review your requirements and respond within 24 hours.
+                        </p>
+                        
+                        <div class="space-y-4 text-sm font-medium">
+                            <div class="flex items-center gap-4 p-4 border border-mutedborder bg-alabaster rounded-sm">
+                                <div class="w-10 h-10 bg-forest text-white flex items-center justify-center rounded-sm">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-darkfg/60 block uppercase font-heading">Direct Email</span>
+                                    <span data-field="email" class="text-darkfg font-semibold">mk.profoto@gmail.com</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 p-4 border border-mutedborder bg-alabaster rounded-sm">
+                                <div class="w-10 h-10 bg-forest text-white flex items-center justify-center rounded-sm">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-darkfg/60 block uppercase font-heading">Phone / WhatsApp</span>
+                                    <span data-field="phone" class="text-darkfg font-semibold">+7-912-333-2-111</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Booking Form -->
+                    <div class="lg:col-span-7 bg-alabaster border border-mutedborder p-8 lg:p-12 rounded-sm">
+                        <form id="booking-form" class="space-y-6">
+                            <div class="grid sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block font-heading text-xs font-semibold uppercase tracking-wider text-darkfg mb-2">Your Name *</label>
+                                    <input type="text" name="name" required class="w-full px-4 py-3 border border-mutedborder bg-white text-darkfg text-sm rounded-sm focus:outline-none focus:border-forest" placeholder="Ekaterina Smirnova">
+                                </div>
+                                <div>
+                                    <label class="block font-heading text-xs font-semibold uppercase tracking-wider text-darkfg mb-2">Email Address *</label>
+                                    <input type="email" name="email" required class="w-full px-4 py-3 border border-mutedborder bg-white text-darkfg text-sm rounded-sm focus:outline-none focus:border-forest" placeholder="ekaterina@example.com">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block font-heading text-xs font-semibold uppercase tracking-wider text-darkfg mb-2">Phone / Contact *</label>
+                                    <input type="text" name="phone" required class="w-full px-4 py-3 border border-mutedborder bg-white text-darkfg text-sm rounded-sm focus:outline-none focus:border-forest" placeholder="+7 (999) 000-00-00">
+                                </div>
+                                <div>
+                                    <label class="block font-heading text-xs font-semibold uppercase tracking-wider text-darkfg mb-2">Shoot Type / Package</label>
+                                    <select name="shoot_type" id="form-shoot-type" class="w-full px-4 py-3 border border-mutedborder bg-white text-darkfg text-sm rounded-sm focus:outline-none focus:border-forest">
+                                        <option value="Wedding">Complete Wedding Package (₽75,000)</option>
+                                        <option value="Commercial">Interior &amp; Real Estate Shoot (₽25,000)</option>
+                                        <option value="Events">Corporate Event Coverage (₽15,000 / hr)</option>
+                                        <option value="Custom">Custom Commercial Project</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block font-heading text-xs font-semibold uppercase tracking-wider text-darkfg mb-2">Project Details &amp; Location in Russia</label>
+                                <textarea name="message" rows="4" class="w-full px-4 py-3 border border-mutedborder bg-white text-darkfg text-sm rounded-sm focus:outline-none focus:border-forest" placeholder="Describe your venue, date, and specific photography requirements..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 bg-forest text-white font-heading font-medium text-sm tracking-wide rounded-sm hover:bg-forest/90 transition-colors shadow-sm text-center">
+                                Submit Booking Inquiry
+                            </button>
+                            <p id="form-success" class="hidden text-center text-sm font-semibold text-mint mt-4">Thank you! Your inquiry has been received. I will contact you shortly.</p>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-mutedborder py-12 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-forest text-white flex items-center justify-center font-heading font-bold text-sm rounded-sm">
+                    MK
+                </div>
+                <span class="font-heading font-bold text-base text-darkfg" data-field="business_name">Professional Freelance Photographer</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-6 text-sm text-darkfg/70">
+                <a href="#services" class="hover:text-forest transition-colors">Services</a>
+                <a href="#tool" class="hover:text-forest transition-colors">Planner Tool</a>
+                <a href="#work" class="hover:text-forest transition-colors">Portfolio</a>
+                <a href="#reviews" class="hover:text-forest transition-colors">Reviews</a>
+                <a href="admin.html" class="text-mint hover:underline font-semibold">Owner Admin Panel</a>
+            </div>
+            <p class="text-xs text-darkfg/50">
+                &copy; <span id="current-year"></span> Professional Freelance Photographer, Russia. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- App JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
